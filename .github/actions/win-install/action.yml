@@ -10,6 +10,7 @@ runs:
           boost-geometry:x64-windows \
           bzip2[core]:x64-windows \
           expat:x64-windows \
+          leveldb:x64-windows \
           libpq:x64-windows \
           lua:x64-windows \
           nlohmann-json:x64-windows \
@@ -18,4 +19,7 @@ runs:
       shell: bash
     - name: Install psycopg and behave
       run: python -m pip install psycopg behave osmium
+      shell: bash
+    - name: Install libosmium
+      run: git clone --quiet --depth 1 --branch coda https://github.com/osmcode/libosmium.git ${GITHUB_WORKSPACE}/libosmium
       shell: bash

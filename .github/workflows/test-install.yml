@@ -41,6 +41,7 @@ jobs:
             libboost-dev \
             libbz2-dev \
             libexpat1-dev \
+            libleveldb-dev \
             liblua${LUA_VERSION}-dev \
             libluajit-5.1-dev \
             libopencv-core-dev \
@@ -59,12 +60,13 @@ jobs:
             python3-pyosmium \
             python3-psycopg2 \
             zlib1g-dev
+          git clone --quiet --depth 1 --branch coda https://github.com/osmcode/libosmium.git ${GITHUB_WORKSPACE}/libosmium
 
       - name: Run CMake
         run: |
           mkdir build
           cd build
-          cmake .. -DCMAKE_BUILD_TYPE=$BUILD_TYPE
+          cmake .. -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DEXTERNAL_LIBOSMIUM=ON -DOSMIUM_INCLUDE_DIR=${GITHUB_WORKSPACE}/libosmium/include
 
       - name: Build osm2pgsql
         working-directory: build
