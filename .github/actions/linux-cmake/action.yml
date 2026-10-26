@@ -10,7 +10,7 @@ runs:
 
       - name: configure
         run: |
-          CMAKE_OPTIONS="-LA -DBUILD_TESTS=ON -DWITH_LUAJIT=${LUAJIT_OPTION}"
+          CMAKE_OPTIONS="-LA -DBUILD_TESTS=ON -DWITH_LUAJIT=${LUAJIT_OPTION} -DEXTERNAL_LIBOSMIUM=ON -DOSMIUM_INCLUDE_DIR=${GITHUB_WORKSPACE}/libosmium/include"
           if [ -n "$WITH_PROJ" ]; then
             CMAKE_OPTIONS="$CMAKE_OPTIONS -DWITH_PROJ=$WITH_PROJ"
           fi

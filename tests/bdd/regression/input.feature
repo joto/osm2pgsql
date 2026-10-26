@@ -1,5 +1,6 @@
 Feature: Tests for bad input data
 
+    @nocoda
     Scenario: Overly large relations are ignored
         Given the OSM data format string
             """

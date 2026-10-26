@@ -45,6 +45,7 @@ Feature: Updates to the test database with properties check
             """
 
 
+    @nocoda
     Scenario Outline: Create/append with various parameters
         When running osm2pgsql pgsql with parameters
             | --slim         |

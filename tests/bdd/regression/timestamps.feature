@@ -1,5 +1,6 @@
 Feature: Timestamps in properties table should reflect timestamps in input file
 
+    @nocoda
     Scenario: Create database with timestamps
         Given the OSM data
             """
@@ -20,6 +21,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
             | current_timestamp | 2020-01-02T03:04:06Z |
             | output            | pgsql                |
 
+    @nocoda
     Scenario: Create database without timestamps
         Given the OSM data
             """
@@ -38,6 +40,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
             | updatable         | false                |
             | output            | pgsql                |
 
+    @nocoda
     Scenario: Create and update database with timestamps
         Given the OSM data
             """
@@ -80,6 +83,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
             | current_timestamp | 2020-01-02T03:06:05Z |
             | output            | pgsql                |
 
+    @nocoda
     Scenario: Create database with timestamps and update without timestamps
         Given the OSM data
             """
@@ -122,6 +126,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
             | current_timestamp | 2020-01-02T03:04:06Z |
             | output            | pgsql                |
 
+    @nocoda
     Scenario: Create database without timestamps and update with timestamps
         Given the OSM data
             """

@@ -29,6 +29,7 @@ Feature: Tests for including extra attributes
             end
             """
 
+    @nocoda
     Scenario: Importing data without extra attributes
         Given the grid
             | 11 | 12 |
@@ -55,6 +56,7 @@ Feature: Tests for including extra attributes
             | way  |  20     | primary         | NULL                | NULL    | NULL      | NULL      | NULL         | NULL            | NULL | NULL   |
 
 
+    @nocoda
     Scenario: Importing data with extra attributes
         Given the grid
             | 11 | 12 |

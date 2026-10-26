@@ -118,6 +118,14 @@ void set_up_properties(properties_t *properties, options_t const &options)
     properties->set_int("db_format", options.middle_database_format);
     properties->set_string("output", options.output_backend);
 
+    if (!options.middle_coda_database.empty()) {
+        properties->set_string(
+            "coda_database",
+            std::filesystem::absolute(
+                std::filesystem::path{options.middle_coda_database})
+                .string());
+    }
+
     if (options.style.empty()) {
         properties->set_string("style", "");
     } else {
@@ -245,6 +253,44 @@ void check_db_format(properties_t const &properties, options_t *options)
     options->middle_database_format = static_cast<uint8_t>(format);
 }
 
+void check_coda_database(properties_t *properties, options_t *options)
+{
+    auto const coda_database_from_import =
+        properties->get_string("coda_database", "");
+
+    if (options->middle_coda_database.empty()) {
+        if (coda_database_from_import.empty()) {
+            log_info("Not using coda database (same as on import).");
+        } else {
+            options->middle_coda_database = coda_database_from_import;
+            log_info("Using coda database '{}' (same as on import).",
+                     coda_database_from_import);
+        }
+    } else {
+        auto const absolute_path =
+            std::filesystem::absolute(
+                std::filesystem::path{options->middle_coda_database})
+                .string();
+
+        if (coda_database_from_import.empty()) {
+            throw fmt_error("Database was imported without coda database. Can"
+                            " not use coda database '{}' now.",
+                            options->middle_coda_database);
+        }
+
+        if (absolute_path == coda_database_from_import) {
+            log_info("Using coda database '{}' (same as on import).",
+                     coda_database_from_import);
+        } else {
+            log_info(
+                "Using the coda database you specified on the command line"
+                " ('{}') instead of the one used on import ('{}').",
+                absolute_path, coda_database_from_import);
+            properties->set_string("coda_database", absolute_path);
+        }
+    }
+}
+
 void check_output(properties_t const &properties, options_t *options)
 {
     auto const output = properties.get_string("output", "pgsql");
@@ -304,6 +350,7 @@ void check_and_update_properties(properties_t *properties, options_t *options)
     check_and_update_flat_node_file(properties, options);
     check_prefix(*properties, options);
     check_db_format(*properties, options);
+    check_coda_database(properties, options);
     check_output(*properties, options);
     check_and_update_style_file(properties, options);
 }

@@ -3,6 +3,7 @@ Feature: Updates to the test database
     Background:
         Given the input file 'liechtenstein-2013-08-03.osm.pbf'
 
+    @nocoda
     Scenario Outline: Simple updates with various parameters
         When running osm2pgsql pgsql with parameters
             | --slim   |
@@ -42,6 +43,7 @@ Feature: Updates to the test database
             | --tablespace-slim-index| tablespacetest |        |
 
 
+    @nocoda
     Scenario Outline: Simple updates with hstore
         When running osm2pgsql pgsql with parameters
             | --slim   |

@@ -13,6 +13,7 @@ Feature: Import and update of multipolygon areas
             GROUP BY osm_id
             """
 
+    @nocoda
     Scenario Outline: Import and update slim
         When running osm2pgsql pgsql with parameters
             | --slim   |
@@ -149,6 +150,7 @@ Feature: Import and update of multipolygon areas
             | -k     |
 
 
+    @nocoda
     Scenario Outline: Import and update slim
         When running osm2pgsql pgsql with parameters
             | --slim                     |

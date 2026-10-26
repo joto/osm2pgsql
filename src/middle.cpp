@@ -7,6 +7,7 @@
  * For a full list of authors see the git log.
  */
 
+#include "middle-coda.hpp"
 #include "middle-pgsql.hpp"
 #include "middle-ram.hpp"
 #include "middle.hpp"
@@ -21,6 +22,10 @@ create_middle(std::shared_ptr<thread_pool_t> thread_pool,
               options_t const &options)
 {
     if (options.slim) {
+        if (!options.middle_coda_database.empty()) {
+            return std::make_shared<middle_coda_t>(std::move(thread_pool),
+                                                   &options);
+        }
         return std::make_shared<middle_pgsql_t>(std::move(thread_pool),
                                                 &options);
     }
