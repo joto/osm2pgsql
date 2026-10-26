@@ -207,9 +207,14 @@ find_library(POTRACE_LIBRARY NAMES potrace)
 
 find_package(OpenCV QUIET OPTIONAL_COMPONENTS core imgcodecs imgproc)
 
+find_package(leveldb REQUIRED)
+set(CODA_BASE_LIBS leveldb::leveldb)
+add_definitions(-DOSMIUM_WITH_CODA)
+add_definitions(-DOSMIUM_CODA_USE_LEVELDB)
+
 ############### Libraries are found now ########################
 
-set(LIBS ${Boost_LIBRARIES} ${PostgreSQL_LIBRARY} ${OSMIUM_LIBRARIES})
+set(LIBS ${Boost_LIBRARIES} ${PostgreSQL_LIBRARY} ${OSMIUM_LIBRARIES} ${CODA_BASE_LIBS})
 
 if (WITH_PROJ)
     find_path(PROJ6_INCLUDE_DIR proj.h)

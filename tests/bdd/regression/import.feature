@@ -32,6 +32,7 @@ Feature: Imports of the test database
         And there are no tables planet_osm_nodes, planet_osm_ways, planet_osm_rels
 
 
+    @nocoda
     Scenario Outline: Import slim
         When running osm2pgsql pgsql with parameters
             | --slim |
@@ -56,6 +57,7 @@ Feature: Imports of the test database
             | --drop | no tables  |
 
 
+    @nocoda
     Scenario Outline: Import with Lua tagtransform
         When running osm2pgsql pgsql
             | --create                   |
@@ -81,6 +83,7 @@ Feature: Imports of the test database
             | --slim | tables     |
             |        | no tables  |
 
+    @nocoda
     Scenario Outline: Import slim with hstore
         When running osm2pgsql pgsql with parameters
             | --slim   |
@@ -120,6 +123,7 @@ Feature: Imports of the test database
             | 4131     | 9538                              |
 
 
+    @nocoda
     Scenario Outline: Import slim with various tweaks
         When running osm2pgsql pgsql with parameters
             | -s |
@@ -157,6 +161,7 @@ Feature: Imports of the test database
             | --tablespace-slim-index| tablespacetest |        |
 
 
+    @nocoda
     Scenario: Import slim with hstore and extra tags
         When running osm2pgsql pgsql with parameters
             | --slim |

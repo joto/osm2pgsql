@@ -17,10 +17,12 @@ runs:
           libboost-dev \
           libbz2-dev \
           libexpat1-dev \
+          libleveldb-dev \
           libopencv-dev \
           libpotrace-dev \
           libpq-dev \
           libproj-dev \
+          libsnappy-dev \
           nlohmann-json3-dev \
           pandoc \
           postgresql-${POSTGRESQL_VERSION} \
@@ -35,6 +37,7 @@ runs:
         else
             pip3 install $PIP_OPTION psycopg
         fi
+        git clone --quiet --depth 1 --branch coda https://github.com/osmcode/libosmium.git ${GITHUB_WORKSPACE}/libosmium
       shell: bash
 
     - name: Install Lua

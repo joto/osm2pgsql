@@ -522,6 +522,13 @@ options_t parse_command_line(int argc, char *argv[])
         ->type_name("SCHEMA")
         ->group("Middle options");
 
+    // --middle-coda
+    app.add_option("--middle-coda", options.middle_coda_database)
+        ->description(
+            "CODA database directory. Enables CODA middle.")
+        ->type_name("DB")
+        ->group("Middle options");
+
     // --middle-with-nodes
     app.add_flag("--middle-with-nodes", options.middle_with_nodes)
         ->description("Store tagged nodes in db (new middle db format only).")

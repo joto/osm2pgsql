@@ -54,7 +54,7 @@ private:
         }
 
         std::error_code ec;
-        if (!std::filesystem::remove(m_filename, ec) && warn) {
+        if (!std::filesystem::remove_all(m_filename, ec) && warn) {
             fmt::print(stderr, "WARNING: Unable to remove \"{}\": {}\n",
                        m_filename, ec.message());
         }

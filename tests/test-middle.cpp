@@ -46,6 +46,16 @@ struct options_slim_default
     }
 };
 
+struct options_slim_coda
+{
+    static options_t options(testing::pg::tempdb_t const &tmpdb)
+    {
+        options_t o = testing::opt_t().slim(tmpdb);
+        o.middle_coda_database = "test.coda";
+        return o;
+    }
+};
+
 struct options_slim_with_lc_prefix
 {
     static options_t options(testing::pg::tempdb_t const &tmpdb)
@@ -92,11 +102,12 @@ struct options_ram_optimized
     }
 };
 
-TEMPLATE_TEST_CASE("middle import", "", options_slim_default,
+TEMPLATE_TEST_CASE("middle import", "", options_slim_default, options_slim_coda,
                    options_slim_with_lc_prefix, options_slim_with_uc_prefix,
                    options_slim_with_schema, options_ram_optimized)
 {
     options_t const options = TestType::options(db);
+    testing::cleanup::file_t const coda_cleaner{"test.coda"};
     testing::cleanup::file_t const flatnode_cleaner{options.flat_node_file};
 
     auto conn = db.connect();
@@ -351,12 +362,14 @@ bool no_node(std::shared_ptr<middle_pgsql_t> const &mid, osmid_t id)
 } // anonymous namespace
 
 TEMPLATE_TEST_CASE("middle: add, delete and update node", "",
-                   options_slim_default, options_flat_node_cache)
+                   options_slim_default, options_slim_coda,
+                   options_flat_node_cache)
 {
     auto thread_pool = std::make_shared<thread_pool_t>(1U);
 
     options_t options = TestType::options(db);
 
+    testing::cleanup::file_t const coda_cleaner{"test.coda"};
     testing::cleanup::file_t const flatnode_cleaner{options.flat_node_file};
 
     // Prepare a buffer with some nodes which we will add and change.
@@ -616,12 +629,14 @@ TEST_CASE("middle: add node with attributes")
 }
 
 TEMPLATE_TEST_CASE("middle: add, delete and update way", "",
-                   options_slim_default, options_flat_node_cache)
+                   options_slim_default, options_slim_coda,
+                   options_flat_node_cache)
 {
     auto thread_pool = std::make_shared<thread_pool_t>(1U);
 
     options_t options = TestType::options(db);
 
+    testing::cleanup::file_t const coda_cleaner{"test.coda"};
     testing::cleanup::file_t const flatnode_cleaner{options.flat_node_file};
 
     // Create some ways we'll use for the tests.
@@ -767,7 +782,7 @@ TEMPLATE_TEST_CASE("middle: add, delete and update way", "",
 }
 
 TEMPLATE_TEST_CASE("middle: add way with attributes", "", options_slim_default,
-                   options_flat_node_cache)
+                   options_slim_coda, options_flat_node_cache)
 {
     auto thread_pool = std::make_shared<thread_pool_t>(1U);
 
@@ -776,6 +791,7 @@ TEMPLATE_TEST_CASE("middle: add way with attributes", "", options_slim_default,
     SECTION("With attributes") { options.extra_attributes = true; }
     SECTION("No attributes") { options.extra_attributes = false; }
 
+    testing::cleanup::file_t const coda_cleaner{"test.coda"};
     testing::cleanup::file_t const flatnode_cleaner{options.flat_node_file};
 
     // Create some ways we'll use for the tests.
@@ -872,12 +888,14 @@ bool no_relation(std::shared_ptr<middle_pgsql_t> const &mid, osmid_t id)
 } // anonymous namespace
 
 TEMPLATE_TEST_CASE("middle: add, delete and update relation", "",
-                   options_slim_default, options_flat_node_cache)
+                   options_slim_default, options_slim_coda,
+                   options_flat_node_cache)
 {
     auto thread_pool = std::make_shared<thread_pool_t>(1U);
 
     options_t options = TestType::options(db);
 
+    testing::cleanup::file_t const coda_cleaner{"test.coda"};
     testing::cleanup::file_t const flatnode_cleaner{options.flat_node_file};
 
     // Create some relations we'll use for the tests.
@@ -1023,7 +1041,8 @@ TEMPLATE_TEST_CASE("middle: add, delete and update relation", "",
 }
 
 TEMPLATE_TEST_CASE("middle: add relation with attributes", "",
-                   options_slim_default, options_flat_node_cache)
+                   options_slim_default, options_slim_coda,
+                   options_flat_node_cache)
 {
     auto thread_pool = std::make_shared<thread_pool_t>(1U);
 
@@ -1032,6 +1051,7 @@ TEMPLATE_TEST_CASE("middle: add relation with attributes", "",
     SECTION("With attributes") { options.extra_attributes = true; }
     SECTION("No attributes") { options.extra_attributes = false; }
 
+    testing::cleanup::file_t const coda_cleaner{"test.coda"};
     testing::cleanup::file_t const flatnode_cleaner{options.flat_node_file};
 
     // Create some relations we'll use for the tests.
@@ -1070,12 +1090,13 @@ TEMPLATE_TEST_CASE("middle: add relation with attributes", "",
 }
 
 TEMPLATE_TEST_CASE("middle: change nodes in way", "", options_slim_default,
-                   options_flat_node_cache)
+                   options_slim_coda, options_flat_node_cache)
 {
     auto thread_pool = std::make_shared<thread_pool_t>(1U);
 
     options_t options = TestType::options(db);
 
+    testing::cleanup::file_t const coda_cleaner{"test.coda"};
     testing::cleanup::file_t const flatnode_cleaner{options.flat_node_file};
 
     // create some nodes and ways we'll use for the tests
@@ -1235,12 +1256,13 @@ TEMPLATE_TEST_CASE("middle: change nodes in way", "", options_slim_default,
 }
 
 TEMPLATE_TEST_CASE("middle: change nodes in relation", "", options_slim_default,
-                   options_flat_node_cache)
+                   options_slim_coda, options_flat_node_cache)
 {
     auto thread_pool = std::make_shared<thread_pool_t>(1U);
 
     options_t options = TestType::options(db);
 
+    testing::cleanup::file_t const coda_cleaner{"test.coda"};
     testing::cleanup::file_t const flatnode_cleaner{options.flat_node_file};
 
     // create some nodes, ways, and relations we'll use for the tests

@@ -70,6 +70,9 @@ struct options_t
     /// Pg schema to store middle tables in.
     std::string middle_dbschema;
 
+    /// CODA Database directory (only if CODA middle is used)
+    std::string middle_coda_database;
+
     /// Pg schema to store output tables in.
     std::string output_dbschema;
 
