@@ -161,9 +161,13 @@ def hook_before_scenario(context, scenario):
     context.db = use_fixture(test_db, context)
     context.import_file = None
     context.import_data = None
-    context.osm2pgsql_params = {'-d': context.user_args.test_db}
-    context.osm2pgsql_returncode = None
     context.workdir = use_fixture(working_directory, context)
+    context.osm2pgsql_params = {'-d': context.user_args.test_db}
+
+    if not 'nocoda' in scenario.tags:
+        context.osm2pgsql_params['--middle-coda'] = str(context.workdir / 'test.coda')
+
+    context.osm2pgsql_returncode = None
     context.nodes = NodeStore()
     context.sql_statements = {}
     context.urlrequest_responses = {}

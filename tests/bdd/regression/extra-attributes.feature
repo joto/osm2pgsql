@@ -1,5 +1,6 @@
 Feature: Tests for including extra attributes
 
+    @nocoda
     Scenario: Importing data without extra attributes
         Given the grid
             | 11 | 12 |
@@ -26,6 +27,7 @@ Feature: Tests for including extra attributes
             |  20     | primary         | NULL                | NULL                  |
 
 
+    @nocoda
     Scenario: Importing data with extra attributes
         Given the grid
             | 11 | 12 |

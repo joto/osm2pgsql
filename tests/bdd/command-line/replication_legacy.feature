@@ -8,6 +8,7 @@ Feature: Tests for the osm2pgsql-replication script without property table
             w4 Thighway=residential Nn34,n35
             """
 
+    @nocoda
     Scenario: Replication can be initialised with a osm file
         Given the replication service at http://example.com/europe/liechtenstein-updates
             | sequence | timestamp            |
@@ -24,6 +25,7 @@ Feature: Tests for the osm2pgsql-replication script without property table
             | http://example.com/europe/liechtenstein-updates | 9999999  | 2013-08-03 19:00:02           |
 
 
+    @nocoda
     Scenario: Replication cannot be initialised from a osm file without replication info
         Given the replication service at http://example.com/europe/liechtenstein-updates
         When running osm2pgsql pgsql with parameters
@@ -39,6 +41,7 @@ Feature: Tests for the osm2pgsql-replication script without property table
             """
 
 
+    @nocoda
     Scenario: Replication can be initialised in different schema
         Given the replication service at http://example.com/europe/liechtenstein-updates
             | sequence | timestamp            |
@@ -76,6 +79,7 @@ Feature: Tests for the osm2pgsql-replication script without property table
             Database needs to be imported in --slim mode.
             """
 
+    @nocoda
     Scenario: Replication can be initialised with a fixed start date
         Given the replication service at https://planet.openstreetmap.org/replication/minute
             | sequence | timestamp            |
@@ -94,6 +98,7 @@ Feature: Tests for the osm2pgsql-replication script without property table
             | https://planet.openstreetmap.org/replication/minute | 346  | 2020-10-22 04:05:06               |
 
 
+    @nocoda
     Scenario: Replication can be initialised from the data in the database
         Given the replication service at https://planet.openstreetmap.org/replication/minute
             | sequence | timestamp            |
@@ -116,6 +121,7 @@ Feature: Tests for the osm2pgsql-replication script without property table
             | https://planet.openstreetmap.org/replication/minute | 346      | 2020-10-15 09:21:53           |
 
 
+    @nocoda
     Scenario: Replication can be initialised from the data in the database with rollback
         Given the replication service at https://planet.openstreetmap.org/replication/minute
             | sequence | timestamp            |
@@ -212,6 +218,7 @@ Feature: Tests for the osm2pgsql-replication script without property table
 
 
 
+    @nocoda
     Scenario: Status of an uninitialised database fails
         Given the replication service at https://planet.openstreetmap.org/replication/minute
         When running osm2pgsql pgsql with parameters
@@ -227,6 +234,7 @@ Feature: Tests for the osm2pgsql-replication script without property table
             "error": "Cannot find replication status table
             """
 
+    @nocoda
     Scenario: Status of a freshly initialised database
         Given the replication service at https://planet.openstreetmap.org/replication/minute
             | sequence | timestamp            |
