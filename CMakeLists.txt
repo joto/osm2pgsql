@@ -208,7 +208,8 @@ find_library(POTRACE_LIBRARY NAMES potrace)
 find_package(OpenCV QUIET OPTIONAL_COMPONENTS core imgcodecs imgproc)
 
 find_package(leveldb REQUIRED)
-set(CODA_BASE_LIBS leveldb::leveldb)
+find_package(Snappy REQUIRED)
+set(CODA_BASE_LIBS leveldb::leveldb Snappy::snappy)
 add_definitions(-DOSMIUM_WITH_CODA)
 add_definitions(-DOSMIUM_CODA_USE_LEVELDB)
 
