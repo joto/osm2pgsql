@@ -24,7 +24,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu22-pg12-clang13-jit:
-    if: false
     runs-on: ubuntu-22.04
 
     env:
@@ -44,7 +43,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu22-pg12-gcc10:
-    if: false
     runs-on: ubuntu-22.04
 
     env:
@@ -65,7 +63,6 @@ jobs:
 
 
   ubuntu22-pg12-clang13:
-    if: false
     runs-on: ubuntu-22.04
 
     env:
@@ -85,7 +82,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu22-pg13-gcc11-jit:
-    if: false
     runs-on: ubuntu-22.04
 
     env:
@@ -106,7 +102,6 @@ jobs:
 
 
   ubuntu22-pg12-clang14-jit:
-    if: false
     runs-on: ubuntu-22.04
 
     env:
@@ -126,7 +121,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu22-pg12-clang15-noproj:
-    if: false
     runs-on: ubuntu-22.04
 
     env:
@@ -147,7 +141,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu22-pg16-clang15:
-    if: false
     runs-on: ubuntu-22.04
 
     env:
@@ -167,7 +160,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu22-pg13-gcc12-release:
-    if: false
     runs-on: ubuntu-22.04
 
     env:
@@ -206,7 +198,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu24-pg14-clang17-proj:
-    if: false
     runs-on: ubuntu-24.04
 
     env:
@@ -226,7 +217,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu24-pg15-clang17-noproj:
-    if: false
     runs-on: ubuntu-24.04
 
     env:
@@ -247,7 +237,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu24-pg15-clang18:
-    if: false
     runs-on: ubuntu-24.04
 
     env:
@@ -267,7 +256,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu24-pg16-gcc12-release:
-    if: false
     runs-on: ubuntu-24.04
 
     env:
@@ -287,7 +275,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu24-pg17-clang16-cpp20:
-    if: false
     runs-on: ubuntu-24.04
 
     env:
@@ -308,7 +295,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu24-pg17-clang16-san:
-    if: false
     runs-on: ubuntu-24.04
 
     env:
@@ -330,7 +316,6 @@ jobs:
       - uses: ./.github/actions/build-and-test
 
   ubuntu24-pg17-gcc12-cpp20:
-    if: false
     runs-on: ubuntu-24.04
 
     env:
