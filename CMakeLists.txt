@@ -207,8 +207,8 @@ find_library(POTRACE_LIBRARY NAMES potrace)
 
 find_package(OpenCV QUIET OPTIONAL_COMPONENTS core imgcodecs imgproc)
 
-find_library(LEVELDB_LIB leveldb REQUIRED)
-set(CODA_BASE_LIBS ${LEVELDB_LIB})
+find_package(Leveldb leveldb REQUIRED)
+set(CODA_BASE_LIBS ${Leveldb_LIBRARIES})
 add_definitions(-DOSMIUM_WITH_CODA)
 add_definitions(-DOSMIUM_CODA_USE_LEVELDB)
 
